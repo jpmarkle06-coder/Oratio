@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oratio</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oratio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7a1618">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="A personal Catholic prayer book in the style of an old illuminated missal. Each prayer has a drawn emblem and can be read in English or Latin. Parchment pages with deep red and gold ornament, an index that opens one prayer at a time with previous and next links, and traditional devotional prayers to Christ, Our Lady and the saints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3e9d2,#17110c);--page:light-dark(#faf3e1,#221a12);--ink:light-dark(#2a1d12,#eadfc6);--red:light-dark(#8e1b1b,#d9675a);--gold:light-dark(#a67c1e,#d8b25a);--rule:light-dark(#d8c49a,#4a3a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,.fr{font-family:"UnifrakturMaguntia","Cormorant Garamond",serif;font-weight:400}
+a{color:var(--red)}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{background:#7a1618;color:#f6e7c1;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 16px 34px;border-bottom:6px double var(--gold)}
+header svg{width:118px;height:118px;display:block;margin:0 auto 10px}
+header h1{font-size:clamp(40px,11vw,64px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;font-style:italic;font-size:20px;opacity:.92}
+nav{max-width:760px;margin:28px auto 0;padding:0 16px}
+nav h2{color:var(--red);text-align:center;font-size:30px;margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+nav li a{display:flex;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:44px}
+nav li svg{width:40px;height:40px;flex:none}
+nav li b{color:var(--red);font-weight:600;display:block;line-height:1.2}
+nav li i{font-size:16px;opacity:.75;display:block;line-height:1.3;margin-top:2px}
+</style>
+<header>
+<svg viewBox="0 0 120 120" fill="none" stroke="#e9c873" stroke-width="2.2"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="47" stroke-dasharray="2 5"/><path d="M60 16v66M36 38h48" stroke-width="7" stroke-linecap="round"/><path d="M60 16v66M36 38h48" stroke="#7a1618" stroke-width="2.5"/><text x="60" y="101" fill="#e9c873" stroke="none" font-family="Cormorant Garamond,serif" font-size="15" text-anchor="middle" font-weight="600">IHS</text></svg>
+<h1>Libellus Precum</h1>
+<p>Prayers I have written</p>
+</header>
+<nav><h2>Index</h2><ol id="toc"></ol></nav>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 40px}
+article{background:var(--page);border:1px solid var(--rule);outline:3px double var(--gold);outline-offset:-10px;margin:34px 0;padding:34px 26px 28px;position:relative}
+article>svg{width:132px;height:132px;display:block;margin:0 auto 6px}
+.lat{text-align:center;color:var(--gold);font-style:italic;font-size:17px;margin:0;letter-spacing:.02em}
+article h2{text-align:center;color:var(--red);font-size:clamp(28px,7vw,38px);line-height:1.1;margin:4px 0 6px}
+.sub{text-align:center;font-style:italic;margin:0 0 18px;opacity:.8;font-size:18px}
+.tabs{display:flex;justify-content:center;gap:8px;margin:0 0 20px}
+.tabs button{font:600 16px "Cormorant Garamond",serif;min-height:44px;padding:6px 20px;border:1px solid var(--gold);background:none;color:var(--ink);cursor:pointer;border-radius:2px}
+.tabs button[aria-pressed=true]{background:var(--red);color:#f6e7c1;border-color:var(--red)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.body p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.body p:first-child::first-letter{font-family:"UnifrakturMaguntia",serif;float:left;font-size:72px;line-height:.82;color:var(--red);padding:6px 8px 0 0}
+.body em{font-style:italic}
+.amen{text-align:center;color:var(--red);font-size:26px;margin:8px 0 0}
+.top{display:block;text-align:center;margin-top:16px;font-size:16px}
+article{display:none}article.on{display:block;animation:f .35s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}}
+body.reading header,body.reading nav{display:none}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}
+.pn a{font-size:17px;min-height:44px;display:flex;align-items:center;text-decoration:none;max-width:48%}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:17px;text-decoration:none;margin:18px 0 -10px}
+footer{text-align:center;padding:10px 16px 50px;color:var(--gold);font-style:italic}
+footer .fr{font-size:28px;color:var(--red);display:block}
+@media(max-width:480px){article{padding:30px 18px 24px}.body p{text-align:left}}
+</style>
+<main id="book"></main>
+<footer><span class="fr">Ad maiorem Dei gloriam</span>Sancti Ioannes et Paule, orate pro nobis.</footer>
+
+<script>
+{
+const G='currentColor';
+const E={
+heart:`<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="56" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="1 4"/><path d="M60 92C34 74 26 58 30 46c4-12 20-14 30-2 10-12 26-10 30 2 4 12-4 28-30 46z" fill="var(--red)" stroke="var(--gold)" stroke-width="2.5"/><path d="M60 40c-2-8 2-14 0-20M54 26c4 2 8 2 12 0" stroke="var(--gold)" stroke-width="2.5"/><path d="M60 22l-5-8h10z" fill="var(--gold)" stroke="none"/><path d="M98 30L40 80" stroke="var(--gold)" stroke-width="3"/><path d="M92 26l10 10M96 34l6-6" stroke="var(--gold)" stroke-width="3"/><g stroke="var(--gold)" stroke-width="1.6"><path d="M18 60h8M94 60h8M60 104v8"/></g></svg>`,
+cup:`<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="56" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="1 4"/><path d="M36 54h48c0 18-10 28-24 28S36 72 36 54z" fill="var(--red)" stroke="var(--gold)" stroke-width="2.5"/><path d="M60 82v14M46 100h28" stroke="var(--gold)" stroke-width="3"/><path d="M48 36c6-8 18-8 24 0M60 34c-6-6-16-4-22 2 8 0 14 2 22 6 8-4 14-6 22-6-6-6-16-8-22-2z" fill="var(--page)" stroke="var(--gold)" stroke-width="2"/><path d="M60 28l-3 6h6z" fill="var(--gold)"/><g stroke="var(--gold)" stroke-width="1.6"><path d="M60 14v8M44 18l3 6M76 18l-3 6"/></g></svg>`,
+lamp:`<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="56" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="1 4"/><path d="M30 74c0-10 14-14 30-14s34 4 40 12c-8 0-14 6-22 10H44c-8 0-14-2-14-8z" fill="var(--red)" stroke="var(--gold)" stroke-width="2.5"/><path d="M44 82l-4 12h40l-4-12" stroke="var(--gold)" stroke-width="2.5"/><path d="M100 72c4-8 2-18-4-26 0 8-6 10-6 18 0 4 4 8 10 8z" fill="var(--gold)" stroke="var(--gold)" stroke-width="1.5"/><path d="M30 72c-6-2-10 2-10 6" stroke="var(--gold)" stroke-width="2.5"/><path d="M60 22v26M50 32h20" stroke="var(--gold)" stroke-width="3"/></svg>`,
+palm:`<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="56" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="1 4"/><path d="M40 98c8-8 26-12 40 0-14 2-26 2-40 0z" fill="var(--red)" stroke="var(--gold)" stroke-width="2"/><path d="M48 94c-4-12 0-20 8-26-2 10 2 14 6 20 2-10 8-14 14-16-4 8 0 14 2 22" fill="var(--red)" stroke="var(--gold)" stroke-width="2"/><path d="M38 90L66 22M82 90L54 22" stroke="var(--gold)" stroke-width="2.5"/><g stroke="var(--gold)" stroke-width="2"><path d="M62 32l-10-4M59 40l-12-3M56 48l-12-2M53 56l-11-1M50 64l-9 0M58 32l10-4M61 40l12-3M64 48l12-2M67 56l11-1M70 64l9 0"/></g></svg>`,
+benedict:`<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round"><circle cx="60" cy="60" r="56" stroke="var(--gold)" stroke-width="2.5"/><circle cx="60" cy="60" r="44" stroke="var(--gold)" stroke-width="1.2"/><path d="M60 26v68M26 60h68" stroke="var(--red)" stroke-width="12"/><path d="M60 26v68M26 60h68" stroke="var(--gold)" stroke-width="1.5"/><g fill="var(--gold)" font-family="Cormorant Garamond,serif" font-size="13" font-weight="600" text-anchor="middle"><text x="40" y="44">C</text><text x="80" y="44">S</text><text x="40" y="86">P</text><text x="80" y="86">B</text></g><g fill="var(--page)" font-family="Cormorant Garamond,serif" font-size="9" font-weight="600" text-anchor="middle"><text x="60" y="40">C</text><text x="60" y="52">S</text><text x="60" y="64">S</text><text x="60" y="76">M</text><text x="60" y="88">L</text><text x="45" y="63">N</text><text x="35" y="63">D</text><text x="75" y="63">S</text><text x="85" y="63">M</text></g></svg>`,
+bread:`<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="56" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="1 4"/><ellipse cx="60" cy="80" rx="34" ry="12" fill="var(--red)" stroke="var(--gold)" stroke-width="2.5"/><path d="M44 78c6-4 10-4 16 0 6-4 10-4 16 0" stroke="var(--gold)" stroke-width="2"/><path d="M60 66V22" stroke="var(--gold)" stroke-width="2.5"/><g fill="var(--gold)"><ellipse cx="54" cy="30" rx="4" ry="7" transform="rotate(-25 54 30)"/><ellipse cx="66" cy="30" rx="4" ry="7" transform="rotate(25 66 30)"/><ellipse cx="54" cy="42" rx="4" ry="7" transform="rotate(-25 54 42)"/><ellipse cx="66" cy="42" rx="4" ry="7" transform="rotate(25 66 42)"/><ellipse cx="60" cy="20" rx="3.5" ry="6"/></g><path d="M40 58c4-10 12-14 20-14M80 58c-4-10-12-14-20-14" stroke="var(--gold)" stroke-width="1.6"/></svg>`
+};
+const P=[
+{id:'garden',em:'heart',lat:'In horto doloris',t:'In the Garden of Sorrow',s:'To Our Lord and Our Lady, for deliverance from wounding myself',
+en:[`O most sweet Jesus, who in the Garden of Gethsemane knew sorrow even unto death, look with mercy upon me, Thy poor and wounded servant. Thou seest the wounds I have made upon my own body, and the deeper wounds in my soul that no one sees. I confess that I have sought comfort in harming the flesh Thou didst create and redeem with Thy Precious Blood. Forgive me, Lord, for I know not how to carry this weight alone.`,`Thou who wast scourged for my sins, take from me the desire to wound myself. When the darkness comes upon me in the night, be my light. When I believe I am a burden and unworthy of love, remind me that Thou didst count me worth the Cross. Give me the humility to let others help me carry my cross, as Simon of Cyrene helped carry Thine.`,`O Mary, Mother of Sorrows, whose heart was pierced by a sword, hold me close to thy Immaculate Heart and protect me from despair. My holy Guardian Angel, stand between me and every blade and every temptation to destroy myself. Holy Martyrs John and Paul, my patrons, who gave your lives for Christ, pray that I may live mine for Him.`,`Heal what was done to me, Lord, and what I have done to myself. Let me not die in sin, but live to praise Thee. Into Thy hands I commend my body and my soul.`],
+la:[`O dulcissime Iesu, qui in horto Gethsemani tristis fuisti usque ad mortem, respice misericorditer in me, pauperem et vulneratum servum tuum. Tu vides vulnera quae corpori meo inflixi, et altiora animae meae vulnera quae nemo videt. Confiteor me solacium quaesivisse in laedenda carne quam creasti et pretioso Sanguine tuo redemisti. Ignosce mihi, Domine, quia nescio quomodo hoc onus solus portem.`,`Tu qui pro peccatis meis flagellatus es, aufer a me cupiditatem meipsum vulnerandi. Cum tenebrae noctu me invaserint, esto lux mea. Cum me onus esse et amore indignum credidero, admone me te me Cruce dignum existimasse. Da mihi humilitatem ut sinam alios me adiuvare crucem meam portare, sicut Simon Cyrenaeus tuam portare adiuvit.`,`O Maria, Mater Dolorosa, cuius animam gladius pertransivit, tene me prope Cor tuum Immaculatum et protege me a desperatione. Sancte Angele Custos mi, sta inter me et omne ferrum et omnem tentationem meipsum perdendi. Sancti Martyres Ioannes et Paule, patroni mei, qui vitam vestram pro Christo dedistis, orate ut meam pro Eo vivam.`,`Sana, Domine, quod mihi factum est, et quod ipse mihi feci. Ne sinas me in peccato mori, sed vivere ut te laudem. In manus tuas commendo corpus meum et animam meam.`]},
+{id:'cup',em:'cup',lat:'Calix depositus',t:'The Cup Set Aside',s:'Against the temptation of strong drink',
+en:[`I beseech Thee, O loving Lord, save me from mine own destruction. Deliver me from the temptation to abuse strong drink. I have held it as my refuge and my delight, and esteemed it my protection from ruin, though I know full well it may be the very cause of my destruction.`,`I confess with sorrow, O Lord, that I have wounded the body Thou gavest me. This flesh, which Thou didst fashion in my mother's womb and make a temple of the Holy Ghost, I have defiled and wasted. I have poured out poison where Thou didst pour out life, and my liver beareth the marks of my folly. I am heartily sorry, not only for the harm I have done myself, but for despising Thy gift and treating as worthless that which Thou didst deem worthy of Thy Precious Blood. If it be Thy will, heal what I have broken. If it be not, grant that I may bear its consequences with patience, and offer them up in reparation for my sins.`,`I would receive the grace Thou sendest me to amend my ways, yet I have not the desire to amend them. Grant me that desire. I would have my will crushed and conformed unto Thine: not as a tyrant crusheth his subjects, but as a Father lovingly mouldeth His son. Without Thee I shall perish and be cast into the everlasting fire.`,`I sing Thy praises, for Thou art my Lord and my God, my Refuge and my Strength, my perfect Judge, and the Author of every good thing in my life. Be Thou my refuge now, in place of the cup.`],
+la:[`Obsecro te, o amantissime Domine, salva me a mea ipsius perditione. Libera me a tentatione abutendi potu inebriante. Eum habui refugium et delicias meas, et praesidium contra ruinam existimavi, quamvis bene sciam eum ipsam perditionis meae causam esse posse.`,`Confiteor cum dolore, Domine, me vulnerasse corpus quod mihi dedisti. Hanc carnem, quam in utero matris meae formasti et templum Spiritus Sancti fecisti, inquinavi et dissipavi. Venenum effudi ubi tu vitam effudisti, et iecur meum stultitiae meae notas gerit. Ex toto corde doleo, non solum de damno quod mihi intuli, sed quia donum tuum sprevi, et vile habui id quod pretioso Sanguine tuo dignum duxisti. Si voluntas tua est, sana quod fregi; si non est, da ut consequentias eius patienter feram et in reparationem peccatorum meorum offeram.`,`Gratiam quam mihi mittis ad vias meas emendandas suscipere vellem, sed desiderium eas emendandi non habeo. Da mihi hoc desiderium. Volo voluntatem meam conteri et tuae conformari: non sicut tyrannus subditos suos conterit, sed sicut Pater filium suum amanter fingit. Sine te peribo et in ignem aeternum mittar.`,`Laudes tuas canto, quia tu es Dominus meus et Deus meus, refugium meum et fortitudo mea, iudex meus perfectus, et auctor omnis boni in vita mea. Esto nunc refugium meum loco calicis.`]},
+{id:'mission',em:'lamp',lat:'Ut consummem cursum',t:'That I May Finish the Course',s:'For the mission not yet accomplished',
+en:[`O my most beloved Saviour, and supreme Arbiter of my soul, I know not wherefore Thou hast delivered me from every attempt I have made upon my life. Perchance it is because the mission for which Thou didst set me upon this earth is not yet accomplished. Reveal it unto me in Thine own time, O Lord, and grant me patience to abide until it be fulfilled. Suffer me not to cut short that which Thou hast begun in me.`],
+la:[`O amantissime Salvator mi, et supreme animae meae Arbiter, nescio quare me ab omni conatu, quo vitae meae manus intuli, liberaveris. Fortasse quia munus, ad quod me in hac terra posuisti, nondum est consummatum. Revela illud mihi tempore tuo, Domine, et da mihi patientiam manendi donec impleatur. Ne sinas me abrumpere quod in me incepisti.`]},
+{id:'faith',em:'palm',lat:'Scutum fidei',t:'The Shield of Faith',s:'To Saints Polycarp, John and Paul, for the defense of the Faith',
+en:[`O glorious Saint Polycarp, disciple of the beloved Apostle and bishop of Smyrna, who didst stand firm against the heretic and didst say before the fire, <em>"Eighty and six years have I served Him, and He never did me wrong; how then can I blaspheme my King who saved me?"</em>, obtain for me thy unshaken constancy in the Faith.`,`O holy Martyrs John and Paul, my patrons, who didst refuse the favour of Julian the Apostate and chose rather to die than to bow before his idols, obtain for me your courage. Teach me to count all the honours of this world as nothing compared to fidelity to Christ.`,`Holy Saints of God, help me to stand against the enemies of God, against heresy, apostasy and every error that wageth war upon Holy Mother Church. Arm me with the truth of the Faith once delivered to the saints, that I may defend it boldly and never betray it, whether by fear, by flattery or by the weakness of my flesh. Make my mind sharp in doctrine, my tongue faithful in confession, and my life a witness that cannot be gainsaid.`,`Yet grant that I may hate the error and love the one who erreth, as holy Augustine taught. Obtain for the heretic and the apostate the grace of true conversion, that they may return to the one fold and the one Shepherd. And if ever I should waver, pray that I may be found faithful even unto death, as ye were. Through Christ our Lord.`],
+la:[`O gloriose Sancte Polycarpe, dilecti Apostoli discipule et Smyrnae episcope, qui contra haereticum firmus stetisti, et ante ignem dixisti: <em>"Octoginta et sex annos ei servio, et nihil me laesit; quomodo possum blasphemare Regem meum, qui me salvavit?"</em>, impetra mihi inconcussam tuam in Fide constantiam.`,`O sancti Martyres Ioannes et Paule, patroni mei, qui gratiam Iuliani Apostatae respuistis, et mori maluistis quam idolis eius inclinari, impetrate mihi fortitudinem vestram. Docete me omnes huius mundi honores nihili aestimare prae fidelitate erga Christum.`,`Sancti Dei omnes, adiuvate me stare contra inimicos Dei, contra haeresim, apostasiam, et omnem errorem qui bellum gerit adversus sanctam Matrem Ecclesiam. Armate me veritate Fidei semel sanctis traditae, ut eam audacter defendam neque umquam prodam, sive timore, sive adulatione, sive carnis meae infirmitate. Facite mentem meam acutam in doctrina, linguam meam fidelem in confessione, et vitam meam testimonium cui contradici non possit.`,`Impetrate tamen ut errorem oderim et errantem diligam, sicut sanctus Augustinus docuit. Impetrate haeretico et apostatae gratiam verae conversionis, ut redeant ad unum ovile et unum Pastorem. Et si umquam vacillavero, orate ut fidelis inveniar usque ad mortem, sicut vos fuistis. Per Christum Dominum nostrum.`]},
+{id:'benedict',em:'benedict',lat:'Ad sanctum patrem Benedictum',t:'To the Holy Father Benedict',s:'For cleansing from every affliction that defiles me',
+en:[`Dear Saint Benedict, O lovely follower of Christ, who, in so loving our one true God, the eternal Being and supreme Arbiter of our eternal destiny, did fight so many a temptation: I beg of thee to intercede for me, not because I am great, but because I am nothing and in need of the mercy of God.`,`I pray, through your intercession, that the afflictions which defile me be wiped clean: drunkenness, eating disorders, self-loathing, scrupulosity, lust, and every evil temptation I have failed to mention. Through your great intercession, ask our ever-loving Lord to cleanse me. O holy father Benedict, founder of the monastic tradition, help me, I pray.`],
+la:[`Sancte Benedicte, o amabilis Christi sectator, qui, Deum nostrum unum et verum, Ens aeternum et supremum aeternae sortis nostrae Arbitrum, tantopere diligens, contra tot tentationes pugnasti: obsecro te ut pro me intercedas, non quia magnus sum, sed quia nihil sum et misericordia Dei indigeo.`,`Oro ut, per intercessionem tuam, afflictiones quae me inquinant abstergantur: ebrietas, ciborum perturbationes, odium sui, scrupulositas, luxuria, et omnis prava tentatio quam commemorare omisi. Per magnam intercessionem tuam, roga Dominum nostrum semper amantem ut me mundet. O sancte pater Benedicte, monasticae traditionis conditor, adiuva me, precor.`]},
+{id:'meal',em:'bread',lat:'Benedic, Domine',t:'Blessing Before Meals',s:'Benedictio mensae',
+en:[`Bless us, O Lord, and these Thy gifts, which we are about to receive from Thy bounty. Through Christ our Lord.`],
+la:[`Benedic, Domine, nos et haec tua dona, quae de tua largitate sumus sumpturi. Per Christum Dominum nostrum.`]}
+];
+let lang={};try{lang=JSON.parse(localStorage.getItem('precum-lang')||'{}')}catch(e){}
+const body=p=>(lang[p.id]==='la'?p.la:p.en).map(x=>`<p>${x}</p>`).join('');
+document.getElementById('toc').innerHTML=P.map(p=>`<li><a href="#${p.id}">${E[p.em]}<span><b>${p.t}</b><i>${p.s}</i></span></a></li>`).join('');
+document.getElementById('book').innerHTML=P.map((p,i)=>`<article id="${p.id}">${E[p.em]}<p class="lat">${p.lat}</p><h2>${p.t}</h2><p class="sub">${p.s}</p><div class="tabs"><button data-id="${p.id}" data-l="en" aria-pressed="${lang[p.id]!=='la'}">English</button><button data-id="${p.id}" data-l="la" aria-pressed="${lang[p.id]==='la'}">Latina</button></div><div class="body" id="b-${p.id}">${body(p)}</div><p class="amen fr">Amen.</p><div class="pn">${i>0?`<a href="#${P[i-1].id}">‹ ${P[i-1].t}</a>`:'<span></span>'}${i<P.length-1?`<a href="#${P[i+1].id}" style="text-align:right">${P[i+1].t} ›</a>`:'<span></span>'}</div></article>`).join('');
+document.getElementById('book').insertAdjacentHTML('afterbegin','<a class="back" href="#index">‹ Index</a>');
+document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('.tabs button');if(!b)return;const p=P.find(x=>x.id===b.dataset.id);lang[p.id]=b.dataset.l;try{localStorage.setItem('precum-lang',JSON.stringify(lang))}catch(e){}document.getElementById('b-'+p.id).innerHTML=body(p);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const route=()=>{const id=location.hash.slice(1);const a=P.some(p=>p.id===id)?id:null;document.body.classList.toggle('reading',!!a);document.querySelector('.back').style.display=a?'':'none';document.querySelectorAll('article').forEach(x=>x.classList.toggle('on',x.id===a));window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
