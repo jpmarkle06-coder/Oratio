@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background:#5a0f12">
 <head>
 <meta charset="utf-8">
-<style>html{background:#5a0f12}</style>
+<meta name="color-scheme" content="light dark">
+<style>html,body{background:#5a0f12}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Oratio</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,12 +18,12 @@
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="A personal Catholic prayer book in the style of an old illuminated missal. Each prayer has a drawn emblem and can be read in English or Latin. Parchment pages with deep red and gold ornament, an index that opens one prayer at a time with previous and next links, and traditional devotional prayers to Christ, Our Lady and the saints.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3e9d2,#17110c);--page:light-dark(#faf3e1,#221a12);--ink:light-dark(#2a1d12,#eadfc6);--red:light-dark(#8e1b1b,#d9675a);--gold:light-dark(#a67c1e,#d8b25a);--rule:light-dark(#d8c49a,#4a3a26)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body{margin:0;background:#5a0f12;color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
 h1,h2,.fr{font-family:"UnifrakturMaguntia","Cormorant Garamond",serif;font-weight:400}
 a{color:var(--red)}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
@@ -133,7 +134,7 @@ document.getElementById('book').insertAdjacentHTML('afterbegin','<a class="back"
 document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('.tabs button');if(!b)return;const p=P.find(x=>x.id===b.dataset.id);lang[p.id]=b.dataset.l;try{localStorage.setItem('precum-lang',JSON.stringify(lang))}catch(e){}document.getElementById('b-'+p.id).innerHTML=body(p);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 const route=()=>{const id=location.hash.slice(1);const a=P.some(p=>p.id===id)?id:null;document.body.classList.toggle('reading',!!a);document.querySelector('.back').style.display=a?'':'none';document.querySelectorAll('article').forEach(x=>x.classList.toggle('on',x.id===a));window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
-{const sp=document.getElementById('splash');const end=()=>sp.classList.add('done');sp.addEventListener('click',end);setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?600:2800)}
+{const sp=document.getElementById('splash');const end=()=>{sp.classList.add('done');document.body.style.background='var(--bg)'};sp.addEventListener('click',end);setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?600:2800)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
